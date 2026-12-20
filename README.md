@@ -8,18 +8,15 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000`.
 
-## Open the waitlist
+## Waitlist
 
-1. Create a short Google Form and add a required email question for launch updates. Tell respondents what you will use their email for.
-2. Publish the form and grant responder access to anyone with the link. Turn off sign-in requirements if you want responses from people without a Google account.
-3. Copy the public `https://docs.google.com/forms/.../viewform` URL into `responderUrl` at the top of [waitlist.js](./waitlist.js). If you have a `forms.gle` link, open it and copy the final `viewform` URL from your browser. Do not use the edit link.
-4. From a signed-out browser, verify the embedded form and its new-tab link both work. Submit a test response and confirm it appears in Google Forms.
+The launch section embeds the waitlist's Google Apps Script web app. The web app handles submissions; the static site does not store responses.
 
-With the URL blank, the page shows “Signups open soon” and does not contact Google. Once configured, responses are stored in Google Forms, not on the website.
+To replace the form, update the iframe in [index.html](./index.html) with the deployed web app's `/exec` URL. Check that the form is visible in a signed-out browser before publishing.
 
 ## Publish
 
-The site needs no build step or server-side code. Publish `index.html`, `site.css`, `app-preview.js`, `waitlist.js`, and `assets/` together. In the website-only GitHub repository, set **Settings → Pages** to **Deploy from a branch**, then select **`main`** and **`/ (root)`**. Updates to `main` redeploy the site.
+The site needs no build step or server-side code. Publish `index.html`, `site.css`, `app-preview.js`, and `assets/` together. In the website-only GitHub repository, set **Settings → Pages** to **Deploy from a branch**, then select **`main`** and **`/ (root)`**. Updates to `main` redeploy the site.
 
 ## Preview assets and branding
 

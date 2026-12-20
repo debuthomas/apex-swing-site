@@ -231,7 +231,6 @@ h1 span {
 .companion,
 .updates {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
   gap: 1.75rem 2rem;
   padding: clamp(1.5rem, 4vw, 3.5rem);
@@ -240,6 +239,7 @@ h1 span {
 }
 
 .companion {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
   background: radial-gradient(ellipse at 75% 40%, #19382c, transparent 55%), var(--surface);
 }
@@ -1171,6 +1171,7 @@ h1 span {
 }
 
 .updates {
+  grid-template-columns: minmax(0, 1fr);
   scroll-margin-top: 1.5rem;
   background: linear-gradient(115deg, #14241e, var(--surface) 70%);
   text-align: center;
@@ -1180,65 +1181,24 @@ h1 span {
   justify-content: center;
 }
 
-h2 {
-  margin-top: 0.45rem;
-  font-size: clamp(2.2rem, 4.3vw, 3.9rem);
-  line-height: 1.05;
-}
-
-.signup-form > p {
-  margin: 0.55rem 0 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.signup-status {
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  padding: 1.15rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--background);
-}
-
-.signup-status:not([hidden]) {
-  display: flex;
-}
-
-.signup-status .status-title {
-  margin: 0;
-  color: var(--text);
-  font-weight: 700;
-}
-
-.status-icon {
-  display: grid;
-  flex: 0 0 2.65rem;
-  height: 2.65rem;
-  place-items: center;
-  border-radius: 0.75rem;
-  background: #182d25;
-  color: var(--mint);
-}
-
 .signup-form {
-  grid-column: 1 / -1;
-}
-
-.signup-form a {
-  color: var(--mint);
-  text-underline-offset: 0.2em;
+  width: min(100%, 44rem);
+  justify-self: center;
 }
 
 .signup-form iframe {
   display: block;
   width: 100%;
-  height: 42rem;
-  margin-top: 0.8rem;
+  height: 900px;
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.85rem;
   background: #fff;
+}
+
+h2 {
+  margin-top: 0.45rem;
+  font-size: clamp(2.2rem, 4.3vw, 3.9rem);
+  line-height: 1.05;
 }
 
 .site-footer {
@@ -1253,8 +1213,7 @@ h2 {
 
 @media (max-width: 47rem) {
   .hero,
-  .companion,
-  .updates {
+  .companion {
     grid-template-columns: minmax(0, 1fr);
   }
 
