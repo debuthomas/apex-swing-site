@@ -1195,6 +1195,16 @@ h1 span {
   background: #fff;
 }
 
+@media (max-width: 47rem) {
+  .updates {
+    padding-inline: 0.75rem;
+  }
+
+  .signup-form iframe {
+    height: 1200px;
+  }
+}
+
 h2 {
   margin-top: 0.45rem;
   font-size: clamp(2.2rem, 4.3vw, 3.9rem);

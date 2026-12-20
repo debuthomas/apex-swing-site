@@ -14,6 +14,8 @@ The launch section embeds the waitlist's Google Apps Script web app. The web app
 
 To replace the form, update the iframe in [index.html](./index.html) with the deployed web app's `/exec` URL. Check that the form is visible in a signed-out browser before publishing.
 
+The iframe is taller on mobile so the whole page can scroll without a second scrollbar inside the form. If the Apps Script form changes, verify its full height on a narrow phone before publishing.
+
 ## Publish
 
 The site needs no build step or server-side code. Publish `index.html`, `site.css`, `app-preview.js`, and `assets/` together. In the website-only GitHub repository, set **Settings → Pages** to **Deploy from a branch**, then select **`main`** and **`/ (root)`**. Updates to `main` redeploy the site.
