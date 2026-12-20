@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a100f">
+    <meta name="description" content="Track badminton on Garmin watches with Apex Swing. Get updates on the Wear OS version and companion apps for Android and iPhone.">
+    <title>Apex Swing — Every swing. Every rally.</title>
+    <link rel="icon" href="./assets/apex-swing.png" type="image/png">
+    <link rel="stylesheet" href="./site.css">
+    <script src="./waitlist.js" defer></script>
+    <script src="./app-preview.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="./" aria-label="Apex Swing home">
+          <img src="./assets/apex-swing.png" width="128" height="128" alt="">
+          <span>Apex Swing</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> More platforms in development</p>
+          <h1 id="hero-title">Every swing. <span>Every rally.</span></h1>
+          <p class="hero-description">Track badminton on Garmin watches today. We’re building a Wear OS version and companion apps for Android™ and iPhone.</p>
+          <a class="primary-link" href="#launch-updates">
+            Get launch updates
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14m-6-6 6 6 6-6"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="watch-previews">
+          <p class="eyebrow">On the watch</p>
+          <div class="watch-grid">
+            <figure class="watch-preview">
+              <figcaption>
+                <a class="connect-iq-link" href="https://apps.garmin.com/apps/ba083730-59c0-40c0-9983-a08b1a5d0cf0" aria-label="Apex Swing in the Garmin Connect IQ Store">
+                  <img src="./assets/connect-iq-logo-white.svg" width="342" height="100" alt="Garmin Connect IQ">
+                </a>
+              </figcaption>
+              <img src="./assets/live-session.png" width="520" height="520" alt="Apex Swing on a Garmin watch, showing a shot pace chart and swing intensity.">
+            </figure>
+            <figure class="watch-preview">
+              <figcaption><strong>Wear OS</strong><span>by Google</span></figcaption>
+              <img src="./assets/wear-os-live-session.webp" width="636" height="562" alt="Apex Swing on a Wear OS watch, showing live shot count, swing intensity, and heart rate.">
+            </figure>
+          </div>
+          <p class="preview-source">Live session previews</p>
+        </div>
+      </section>
+
+      <section class="companion" aria-labelledby="companion-title">
+        <div class="companion-copy">
+          <p class="eyebrow">On the phone</p>
+          <h2 id="companion-title">See how you played.</h2>
+          <p class="companion-platforms">In development for <strong>Android and iOS</strong></p>
+        </div>
+        <div class="demo-preview">
+          <p class="demo-invitation" id="demo-invitation">
+            Tap or click to explore
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5"/></svg>
+          </p>
+        <div class="app-demo" id="app-demo" role="region" aria-label="Apex Swing interactive app preview" aria-describedby="demo-invitation" hidden>
+          <div class="demo-status-bar" aria-hidden="true">
+            <span>4:52</span>
+            <svg viewBox="0 0 46 16" width="43" height="15">
+              <path fill="currentColor" d="M1 5a10 10 0 0 1 14 0l-7 8zM19 13h12V1z"/>
+              <rect x="35" y="3" width="9" height="10" rx="1.2" fill="currentColor"/>
+              <path d="M38 2h3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="demo-body">
+            <section id="demo-home" aria-labelledby="demo-home-title">
+              <div class="demo-screen-head">
+                <h3 id="demo-home-title" tabindex="-1">Apex Swing</h3>
+                <button class="demo-watch-link" id="demo-watch-link" type="button"><span class="demo-dot" aria-hidden="true"></span> Pixel Watch</button>
+              </div>
+              <div class="demo-card demo-feature">
+                <p class="demo-caption">Latest match · <span id="demo-latest-date"></span></p>
+                <h4 id="demo-latest-caption"></h4>
+                <p class="demo-total"><strong id="demo-latest-shots"></strong> shots <span class="demo-duration" id="demo-latest-duration"></span> min</p>
+                <dl class="demo-stats">
+                  <div><dt>Avg intensity</dt><dd id="demo-latest-intensity"></dd></div>
+                  <div><dt>Longest rally</dt><dd id="demo-latest-sequence"></dd></div>
+                  <div><dt>Workload</dt><dd id="demo-latest-calories"></dd></div>
+                </dl>
+                <button class="demo-action demo-open-match" type="button" data-match="0">View match breakdown <span aria-hidden="true">›</span></button>
+              </div>
+              <div class="demo-card">
+                <div class="demo-reading">
+                  <h4>Recent activity</h4>
+                  <p class="demo-caption" id="demo-activity"></p>
+                </div>
+                <div class="demo-week" id="demo-week" role="group" aria-label="Recent sessions"></div>
+                <button class="demo-action demo-open-match demo-mini-link" id="demo-open-recent" type="button" data-match="0"><span id="demo-recent-date"></span><span>Open <span aria-hidden="true">›</span></span></button>
+              </div>
+              <div class="demo-card demo-consistency-card">
+                <div class="demo-reading">
+                  <h4>Consistency</h4>
+                  <strong id="demo-consistency-rate"></strong>
+                </div>
+                <div class="demo-consistency" id="demo-consistency" aria-hidden="true"></div>
+                <div class="demo-reading demo-consistency-footer">
+                  <span>Last 8 weeks on court</span>
+                  <span class="demo-legend" aria-hidden="true">Rest <i></i><i data-level="2"></i><i data-level="3"></i> More</span>
+                </div>
+                <button class="demo-consistency-link" type="button" data-open-all aria-label="View matches from Consistency"></button>
+              </div>
+              <div class="demo-reading demo-previous-head">
+                <h4>Previous sessions</h4>
+                <button class="demo-action" id="demo-see-all" type="button" data-open-all></button>
+              </div>
+              <ul class="demo-list" id="demo-previous-list"></ul>
+            </section>
+
+            <section id="demo-matches" aria-labelledby="demo-matches-title" hidden>
+              <h3 id="demo-matches-title" tabindex="-1">Matches</h3>
+              <p class="demo-caption demo-subtitle" id="demo-match-summary"></p>
+              <div class="demo-filters" role="group" aria-label="Match duration">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="long" aria-pressed="false">35+ min</button>
+              </div>
+              <ul class="demo-list" id="demo-match-list"></ul>
+            </section>
+
+            <section id="demo-detail" aria-labelledby="demo-detail-title" hidden>
+              <div class="demo-detail-head">
+                <button class="demo-back" id="demo-back" type="button" aria-label="Back">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+                </button>
+                <div>
+                  <h3 id="demo-detail-title" tabindex="-1">Badminton</h3>
+                  <p class="demo-caption" id="demo-detail-date"></p>
+                </div>
+              </div>
+              <div class="demo-card demo-feature">
+                <h4 id="demo-detail-caption"></h4>
+                <p class="demo-total"><strong id="demo-detail-shots"></strong> shots <span class="demo-duration" id="demo-detail-duration"></span> min</p>
+                <dl class="demo-stats">
+                  <div><dt>Avg intensity</dt><dd id="demo-detail-intensity"></dd></div>
+                  <div><dt>Longest rally</dt><dd id="demo-detail-sequence"></dd></div>
+                  <div><dt>Calories</dt><dd id="demo-detail-calories"></dd></div>
+                </dl>
+              </div>
+              <div class="demo-card" id="demo-flow" data-flow-metric="pace">
+                <div class="demo-reading">
+                  <h4>Match flow</h4>
+                  <label class="demo-caption" for="demo-position">Scrub the chart</label>
+                </div>
+                <div class="demo-metrics" role="group" aria-label="Match flow metric">
+                  <button type="button" data-metric="pace" aria-pressed="true">Pace</button>
+                  <button type="button" data-metric="intensity" aria-pressed="false">Intensity</button>
+                  <button type="button" data-metric="heart" aria-pressed="false">Heart Rate</button>
+                </div>
+                <p class="demo-reading">
+                  <span><strong id="demo-value"></strong> <span id="demo-value-unit"></span></span>
+                  <span id="demo-flow-note"></span>
+                </p>
+                <div class="demo-plot" data-metric-display="pace">
+                  <div class="demo-bars" id="demo-chart" aria-hidden="true"></div>
+                  <div class="demo-series demo-chart-grid" id="demo-series" aria-hidden="true" hidden>
+                    <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                      <defs><linearGradient id="demo-series-fill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".29"/><stop offset="100%" stop-color="currentColor" stop-opacity=".03"/></linearGradient></defs>
+                      <path id="demo-series-area" fill="url(#demo-series-fill)"/>
+                      <polyline id="demo-series-line" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                      <line id="demo-series-guide" y1="0" y2="120" stroke="#9fb0c3" stroke-opacity=".7" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+                    </svg>
+                    <span class="demo-series-marker"></span>
+                  </div>
+                  <input id="demo-position" type="range" min="1" step="1">
+                </div>
+                <p class="demo-axis" aria-hidden="true"><span>0m</span><span id="demo-axis-mid"></span><span id="demo-axis-end"></span></p>
+                <div class="demo-hr-mix" id="demo-hr-mix" hidden>
+                  <p class="demo-caption"><strong>Minute averages by BPM range</strong></p>
+                  <p class="demo-caption" id="demo-hr-ranges"></p>
+                  <div class="demo-segments demo-hr-segments" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="demo-card">
+                <h4>Shot breakdown</h4>
+                <div class="demo-reading demo-breakdown"><span id="demo-hard-label"></span><span id="demo-other-label"></span></div>
+                <div class="demo-split" aria-hidden="true"><span id="demo-hard-bar"></span><span></span></div>
+                <dl class="demo-stats">
+                  <div><dt>Total rallies</dt><dd id="demo-rallies"></dd></div>
+                  <div><dt>Early pace</dt><dd id="demo-early"></dd></div>
+                  <div><dt>Late pace</dt><dd id="demo-late"></dd></div>
+                </dl>
+              </div>
+              <div id="demo-playing-style"></div>
+              <details class="demo-card demo-labs" id="demo-labs">
+                <summary>
+                  <span class="demo-labs-heading"><strong>Experimental Labs</strong> <span class="demo-labs-badge">EST. · WRIST IMU</span></span>
+                  <span class="demo-caption demo-labs-collapsed">Tap to view estimated smash speed &amp; stroke splits</span>
+                  <span class="demo-caption demo-labs-expanded">Modeled smash speed &amp; heuristic stroke splits</span>
+                </summary>
+                <div class="demo-labs-content">
+                  <dl class="demo-labs-speed">
+                    <div><dt>Est. peak smash</dt><dd>238 km/h</dd></div>
+                    <div><dt>Est. avg smash</dt><dd>199 km/h</dd></div>
+                  </dl>
+                  <p class="demo-caption">Sample data. Estimate based on wrist motion; actual shuttle speed may differ.</p>
+                  <dl class="demo-labs-splits">
+                    <div>
+                      <dt><span>Forehand 49%</span><span>Backhand 37%</span></dt>
+                      <dd class="demo-segments" aria-label="14% unclassified"><span style="flex:49"></span><span style="flex:37"></span><span style="flex:14"></span></dd>
+                    </div>
+                    <div>
+                      <dt><span>Overhead 31%</span><span>Low / Net 37%</span></dt>
+                      <dd class="demo-segments" aria-label="32% unclassified"><span style="flex:31"></span><span style="flex:37"></span><span style="flex:32"></span></dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+            </section>
+
+            <section id="demo-insights" aria-labelledby="demo-insights-title" hidden>
+              <h3 id="demo-insights-title" tabindex="-1">Insights</h3>
+              <p class="demo-caption demo-subtitle">Your progress across recent sessions</p>
+              <div class="demo-card demo-feature">
+                <p class="demo-preview-pill">7-Session Trend</p>
+                <h4 id="demo-trend-summary"></h4>
+                <dl class="demo-stats">
+                  <div><dt>Court time</dt><dd id="demo-court-time"></dd></div>
+                  <div><dt>Shots</dt><dd id="demo-total-shots"></dd></div>
+                  <div><dt>Longest rally</dt><dd id="demo-best-rally"></dd></div>
+                </dl>
+              </div>
+              <div class="demo-card">
+                <div class="demo-reading"><h4>Progression</h4><span id="demo-trend-avg"></span></div>
+                <div class="demo-metrics" role="group" aria-label="Progression metric">
+                  <button type="button" data-trend="pace" aria-pressed="true">Pace</button>
+                  <button type="button" data-trend="intensity" aria-pressed="false">Intensity</button>
+                  <button type="button" data-trend="rally" aria-pressed="false">Rally</button>
+                </div>
+                <div class="demo-reading"><strong id="demo-trend-value"></strong><button class="demo-action" id="demo-trend-match" type="button" data-match="0"></button></div>
+                <div class="demo-plot demo-progression" data-metric-display="pace">
+                  <svg id="demo-trend-line" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <input id="demo-trend-position" type="range" min="0" step="1" aria-label="Select a session in the progression chart">
+                </div>
+              </div>
+              <div id="demo-court-profile"></div>
+            </section>
+
+            <section id="demo-watch" aria-labelledby="demo-watch-title" hidden>
+              <h3 id="demo-watch-title" tabindex="-1">Watch</h3>
+              <p class="demo-caption demo-subtitle">Wear OS &amp; Garmin Connect IQ</p>
+              <div class="demo-card demo-feature">
+                <h4><span class="demo-dot" aria-hidden="true"></span> Pixel Watch</h4>
+                <p class="demo-caption" id="demo-sync-status" role="status">Sample connection · Ready to sync</p>
+                <p class="demo-summary">Try the sync flow with sample matches. No real watch is connected.</p>
+                <button class="demo-solid" type="button" id="demo-sync">Sync Now</button>
+              </div>
+              <div class="demo-card">
+                <h4>Synced sport</h4>
+                <button class="demo-action demo-open-match demo-mini-link" id="demo-synced-sport" type="button">Badminton <span aria-hidden="true">›</span></button>
+              </div>
+              <div class="demo-card">
+                <h4>How scores work</h4>
+                <p class="demo-summary"><strong>Intensity</strong> — A relative 0–100 score based on wrist motion.</p>
+                <p class="demo-summary"><strong>Rally detection</strong> — A gap between swings starts a new rally.</p>
+                <p class="demo-summary"><strong>Late vs early</strong> — Compare how your pace changed during a session.</p>
+              </div>
+            </section>
+
+          </div>
+          <nav class="demo-nav" aria-label="App preview screens">
+            <button type="button" data-screen="home" aria-controls="demo-home" aria-current="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20c0 .55-.45 1-1 1h-5.5v-6h-5v6H4c-.55 0-1-.45-1-1z"/></svg></span>Home</button>
+            <button type="button" data-screen="matches" aria-controls="demo-matches"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 4h8m-8 4h5"/></svg></span>Matches</button>
+            <button type="button" data-screen="insights" aria-controls="demo-insights"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8m-4.5 0H21v4.5"/></svg></span>Insights</button>
+            <button type="button" data-screen="watch" aria-controls="demo-watch"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="m8.3 5.8.7-3.3h6l.7 3.3m0 12.4-.7 3.3H9l-.7-3.3"/></svg></span>Watch</button>
+          </nav>
+          <div class="demo-gesture-bar" aria-hidden="true"></div>
+        </div>
+        </div>
+        <noscript><p class="companion-hint">Enable JavaScript to try the app preview.</p></noscript>
+        <template id="demo-profile-template">
+          <div class="demo-card demo-profile">
+            <div class="demo-reading"><h4></h4><button class="demo-action" type="button" data-score-toggle aria-expanded="false">Show scores</button></div>
+            <div class="demo-metrics" role="group" aria-label="Radar comparison">
+              <button type="button" data-baseline="average" aria-pressed="false">vs 30-Day Avg</button>
+              <button type="button" data-baseline="best" aria-pressed="true">vs Personal Best</button>
+            </div>
+            <svg viewBox="0 0 250 200" aria-hidden="true"></svg>
+            <dl class="demo-profile-scores" hidden></dl>
+            <p class="demo-caption">Illustrative scores from sample data</p>
+          </div>
+        </template>
+      </section>
+
+      <section class="updates" id="launch-updates" aria-labelledby="updates-title">
+        <div class="updates-copy">
+          <p class="eyebrow">The launch list</p>
+          <h2 id="updates-title">Stay in the loop.</h2>
+        </div>
+        <div class="signup-status" id="signup-status">
+          <div class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+          </div>
+          <p class="status-title" id="signup-status-title">Signups open soon</p>
+        </div>
+        <div class="signup-form" id="signup-form" hidden>
+          <p>This form is hosted by Google. <a id="signup-link" target="_blank" rel="noopener noreferrer">Open it in a new tab</a> if it doesn’t load here.</p>
+          <iframe id="signup-embed" title="Apex Swing launch updates signup" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span>Apex Swing</span>
+      <span>Built for the court.</span>
+    </footer>
+  </body>
+</html>
