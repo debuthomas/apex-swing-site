@@ -16,9 +16,32 @@ To replace the form, update the iframe in [index.html](./index.html) with the de
 
 The iframe is taller on mobile so the whole page can scroll without a second scrollbar inside the form. If the Apps Script form changes, verify its full height on a narrow phone before publishing.
 
+## Analytics
+
+[analytics.js](./analytics.js) loads Google Analytics 4 (`G-9WPMYDTKTE`) directly with `gtag.js` and Consent Mode v2. All consent types start as denied; an Accept/Decline banner stores the visitor's choice in `localStorage` (`apex_analytics_consent`), and the footer's **Analytics settings** button reopens it.
+
+Page views and scrolls come from GA4's enhanced measurement. The script also sends these custom events:
+
+| Event | When | Parameters |
+|---|---|---|
+| `outbound_click` | A link to another domain (Garmin store, etc.) is clicked | `link_url`, `link_domain` |
+| `waitlist_cta_click` | The hero button to the waitlist is clicked | `link_location` |
+| `waitlist_view` | The waitlist section is scrolled into view (once) | – |
+| `generate_lead` | The waitlist form reports a successful signup | `method` |
+
+Mark `generate_lead` as a key event in GA4.
+
+The waitlist form is a cross-origin iframe, so signup is reported by the Apps Script page itself. After a successful submission, its success page must run:
+
+```js
+window.top.postMessage({ type: "apex_waitlist_signup" }, "*");
+```
+
+The message carries no data, so `"*"` as the target origin is safe and works on any domain. Until this is added, `generate_lead` never fires.
+
 ## Publish
 
-The site needs no build step or server-side code. Publish `index.html`, `site.css`, `app-preview.js`, and `assets/` together. In the website-only GitHub repository, set **Settings → Pages** to **Deploy from a branch**, then select **`main`** and **`/ (root)`**. Updates to `main` redeploy the site.
+The site needs no build step or server-side code. Publish `index.html`, `site.css`, `analytics.js`, `app-preview.js`, and `assets/` together. In the website-only GitHub repository, set **Settings → Pages** to **Deploy from a branch**, then select **`main`** and **`/ (root)`**. Updates to `main` redeploy the site.
 
 ## Preview assets and branding
 
