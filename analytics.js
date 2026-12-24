@@ -51,8 +51,11 @@
   document.head.appendChild(script);
 
   function setConsent(value) {
+    var wasGranted = readChoice() === "granted";
     storeChoice(value);
     gtag("consent", "update", consentState(value));
+    // The first page_view fired while consent was denied, so record one once analytics is accepted.
+    if (value === "granted" && !wasGranted) track("page_view");
   }
 
   function showBanner() {
